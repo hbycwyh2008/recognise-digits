@@ -1,0 +1,180 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+  max-width: 800px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #e94560;
+}
+
+.subtitle {
+  color: #888;
+  margin-bottom: 2rem;
+}
+
+.main-content {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.canvas-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+canvas {
+  background: #000;
+  border: 2px solid #e94560;
+  border-radius: 8px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-primary {
+  background: #e94560;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: #333;
+  color: #eee;
+}
+
+.btn-secondary:hover {
+  background: #444;
+}
+
+.result-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 260px;
+}
+
+.predicted-digit {
+  font-size: 5rem;
+  font-weight: bold;
+  color: #e94560;
+  line-height: 1;
+}
+
+.probability-chart {
+  width: 100%;
+}
+
+.prob-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.prob-label {
+  width: 1.2rem;
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #aaa;
+}
+
+.prob-bar-bg {
+  flex: 1;
+  height: 18px;
+  background: #222;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prob-bar {
+  height: 100%;
+  background: #e94560;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  min-width: 0;
+}
+
+.prob-value {
+  width: 3.5rem;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.prob-row.highlight .prob-label {
+  color: #e94560;
+}
+
+.prob-row.highlight .prob-bar {
+  background: #e94560;
+}
+
+.prob-row:not(.highlight) .prob-bar {
+  background: #555;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  canvas {
+    width: 260px;
+    height: 260px;
+  }
+
+  .result-section {
+    min-width: unset;
+    width: 100%;
+    max-width: 300px;
+  }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Handwritten Digit Recognition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Handwritten Digit Recognition</h1>
+    <p class="subtitle">Draw a digit (0-9) on the canvas, then click "Recognize"</p>
+
+    <div class="main-content">
+      <div class="canvas-section">
+        <canvas id="canvas" width="280" height="280"></canvas>
+        <div class="buttons">
+          <button id="recognizeBtn" class="btn btn-primary">Recognize</button>
+          <button id="clearBtn" class="btn btn-secondary">Clear</button>
+        </div>
+      </div>
+
+      <div class="result-section" id="resultSection">
+        <div class="predicted-digit" id="predictedDigit">?</div>
+        <div class="probability-chart" id="probabilityChart"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

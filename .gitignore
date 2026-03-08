@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+*.pth
+
+# MNIST dataset
+model/data/
+
+# Node.js
+backend/node_modules/
+
+# ONNX model (too large for git, will be generated)
+model/mnist_cnn.onnx
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Downloaded MNIST gz files in project root
+*.gz
