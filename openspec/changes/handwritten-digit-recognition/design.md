@@ -1,55 +1,55 @@
 ## Context
 
-当前工作区为空项目，需要从零构建一个手写数字识别系统。该系统包含三层架构：深度学习模型层（训练与导出）、后端 API 层（模型加载与推理服务）、前端交互层（用户手写输入与结果展示）。目标用户为希望体验深度学习识别能力的普通用户，无需技术背景即可使用。
+The current workspace is an empty project that needs a handwritten digit recognition system built from scratch. The system consists of a three-layer architecture: deep learning model layer (training and export), backend API layer (model loading and inference service), and frontend interaction layer (user handwriting input and result display). The target users are general users who want to experience deep learning recognition capabilities, requiring no technical background.
 
 ## Goals / Non-Goals
 
 **Goals:**
-- 训练一个准确率 > 98% 的 CNN 模型用于 MNIST 手写数字分类
-- 提供 RESTful API 端点接收图像数据并返回预测结果
-- 构建可在浏览器中直接使用的手写画板交互界面
-- 项目结构清晰，便于理解和扩展
+- Train a CNN model with accuracy > 98% for MNIST handwritten digit classification
+- Provide a RESTful API endpoint that receives image data and returns prediction results
+- Build an interactive handwriting pad interface usable directly in the browser
+- Clear project structure, easy to understand and extend
 
 **Non-Goals:**
-- 不支持字母或汉字等非数字字符识别
-- 不做生产级部署（无 Docker、CI/CD、HTTPS）
-- 不实现用户认证或数据持久化
-- 不做模型的持续学习或在线训练
+- No support for letters, Chinese characters, or other non-digit character recognition
+- No production-level deployment (no Docker, CI/CD, HTTPS)
+- No user authentication or data persistence
+- No continuous learning or online training
 
 ## Decisions
 
-### 1. 深度学习框架选择 PyTorch
+### 1. Deep Learning Framework: PyTorch
 
-**选择**: PyTorch  
-**理由**: PyTorch API 直观易懂，动态计算图便于调试，社区生态丰富，适合教学和原型开发。  
-**替代方案**: TensorFlow/Keras — 同样可行但 API 更复杂，对于本项目无额外优势。
+**Choice**: PyTorch  
+**Rationale**: PyTorch has an intuitive API, dynamic computation graphs for easy debugging, a rich community ecosystem, and is suitable for teaching and prototyping.  
+**Alternative**: TensorFlow/Keras — equally viable but with a more complex API, offering no additional advantage for this project.
 
-### 2. 模型架构选择 CNN
+### 2. Model Architecture: CNN
 
-**选择**: 两层卷积 + 全连接的轻量 CNN  
-**理由**: CNN 是图像分类任务的标准选择，两层卷积足以在 MNIST 上达到 >98% 准确率，模型体积小、推理速度快。  
-**替代方案**: 全连接网络 — 准确率较低；ResNet 等深层网络 — 对 MNIST 过度设计。
+**Choice**: Lightweight CNN with two convolutional layers + fully connected layers  
+**Rationale**: CNN is the standard choice for image classification tasks. Two convolutional layers are sufficient to achieve >98% accuracy on MNIST, with a small model size and fast inference.  
+**Alternative**: Fully connected network — lower accuracy; ResNet or deeper networks — overkill for MNIST.
 
-### 3. 后端框架选择 Node.js Express
+### 3. Backend Framework: Node.js Express
 
-**选择**: Express (Node.js)  
-**理由**: 轻量级、异步非阻塞，适合提供单一推理 API 端点的小型服务。使用 onnxruntime-node 加载 ONNX 格式模型进行推理，使用 sharp 进行图像预处理。  
-**替代方案**: Flask (Python) — 可直接加载 PyTorch 模型但需要 Python 运行时；Fastify — 性能更好但生态不如 Express 成熟。
+**Choice**: Express (Node.js)  
+**Rationale**: Lightweight, asynchronous non-blocking, suitable for a small service providing a single inference API endpoint. Uses onnxruntime-node to load ONNX format models for inference, and sharp for image preprocessing.  
+**Alternative**: Flask (Python) — can directly load PyTorch models but requires Python runtime; Fastify — better performance but less mature ecosystem than Express.
 
-### 4. 前端方案选择纯 HTML/CSS/JS
+### 4. Frontend: Pure HTML/CSS/JS
 
-**选择**: 纯前端（无框架），使用 HTML5 Canvas API  
-**理由**: 手写画板功能仅需 Canvas API 即可实现，无需引入 React/Vue 等框架，减少构建复杂度。  
-**替代方案**: React — 增加构建步骤和依赖，对单页面应用过度设计。
+**Choice**: Pure frontend (no framework), using HTML5 Canvas API  
+**Rationale**: The drawing pad functionality only requires Canvas API, no need to introduce React/Vue or similar frameworks, reducing build complexity.  
+**Alternative**: React — adds build steps and dependencies, overkill for a single-page application.
 
-### 5. 图像传输格式
+### 5. Image Transfer Format
 
-**选择**: 前端将 Canvas 内容转为 Base64 编码的 PNG，通过 JSON POST 发送  
-**理由**: Base64 编码可直接嵌入 JSON 请求体，无需 multipart 文件上传，前后端交互简单。
+**Choice**: Frontend converts Canvas content to Base64-encoded PNG, sent via JSON POST  
+**Rationale**: Base64 encoding can be directly embedded in JSON request bodies, no need for multipart file uploads, simplifying frontend-backend interaction.
 
 ## Risks / Trade-offs
 
-- **[Canvas 笔迹与 MNIST 分布差异]** → 后端预处理时对图像进行居中、缩放至 28x28、反色处理，尽量匹配 MNIST 数据分布
-- **[模型文件体积]** → CNN 模型文件约几 MB，可接受；首次训练时需下载 MNIST 数据集（~60MB）
-- **[跨域请求]** → Express 使用 cors 中间件允许前端跨域访问 API
-- **[ONNX 模型转换]** → PyTorch 训练后需额外导出为 ONNX 格式；转换步骤已集成到训练脚本中
+- **[Canvas stroke vs MNIST distribution mismatch]** → Backend preprocessing centers, scales to 28x28, and inverts the image to match the MNIST data distribution as closely as possible
+- **[Model file size]** → CNN model file is approximately a few MB, acceptable; MNIST dataset (~60MB) must be downloaded on first training
+- **[Cross-origin requests]** → Express uses cors middleware to allow frontend cross-origin API access
+- **[ONNX model conversion]** → After PyTorch training, an additional export to ONNX format is required; the conversion step is integrated into the training scripts

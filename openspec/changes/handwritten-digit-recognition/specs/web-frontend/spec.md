@@ -1,44 +1,44 @@
 ## ADDED Requirements
 
-### Requirement: 手写画板
-系统 SHALL 提供一个 HTML5 Canvas 画板，用户可以使用鼠标或触摸在画板上书写数字。
+### Requirement: Handwriting Pad
+The system SHALL provide an HTML5 Canvas drawing pad where users can write digits using mouse or touch input.
 
-#### Scenario: 鼠标绘制
-- **WHEN** 用户在画板上按下鼠标并拖动
-- **THEN** 画板上实时显示用户绘制的白色笔迹（黑色背景）
+#### Scenario: Mouse drawing
+- **WHEN** the user presses the mouse button and drags on the drawing pad
+- **THEN** white strokes are displayed in real time on the pad (black background)
 
-#### Scenario: 触摸绘制
-- **WHEN** 用户在移动设备上用手指在画板上滑动
-- **THEN** 画板上实时显示用户绘制的笔迹，且不触发页面滚动
+#### Scenario: Touch drawing
+- **WHEN** the user swipes their finger on the drawing pad on a mobile device
+- **THEN** strokes are displayed in real time on the pad, and page scrolling is prevented
 
-### Requirement: 清除画板
-系统 SHALL 提供「清除」按钮，点击后清空画板内容。
+### Requirement: Clear Canvas
+The system SHALL provide a "Clear" button that clears all content on the drawing pad when clicked.
 
-#### Scenario: 清除画板内容
-- **WHEN** 用户点击「清除」按钮
-- **THEN** 画板恢复为空白黑色背景，识别结果区域也被重置
+#### Scenario: Clear canvas content
+- **WHEN** the user clicks the "Clear" button
+- **THEN** the drawing pad is restored to a blank black background, and the result display area is also reset
 
-### Requirement: 提交识别
-系统 SHALL 提供「识别」按钮，点击后将画板内容发送到后端 API 并显示识别结果。
+### Requirement: Submit for Recognition
+The system SHALL provide a "Recognize" button that sends the drawing pad content to the backend API and displays the recognition result when clicked.
 
-#### Scenario: 提交并获取识别结果
-- **WHEN** 用户在画板上书写数字后点击「识别」按钮
-- **THEN** 前端将 Canvas 内容转为 Base64 PNG 发送到后端，显示识别出的数字
+#### Scenario: Submit and receive recognition result
+- **WHEN** the user writes a digit on the drawing pad and clicks the "Recognize" button
+- **THEN** the frontend converts the Canvas content to Base64 PNG, sends it to the backend, and displays the recognized digit
 
-#### Scenario: 画板为空时提交
-- **WHEN** 用户在画板为空时点击「识别」按钮
-- **THEN** 前端提示用户先书写数字
+#### Scenario: Submit when canvas is empty
+- **WHEN** the user clicks the "Recognize" button while the canvas is empty
+- **THEN** the frontend prompts the user to write a digit first
 
-### Requirement: 结果展示
-系统 SHALL 在页面上展示识别出的数字以及各数字（0-9）的置信度概率条形图。
+### Requirement: Result Display
+The system SHALL display the recognized digit and a confidence probability bar chart for each digit (0-9) on the page.
 
-#### Scenario: 展示预测结果
-- **WHEN** 后端返回识别结果
-- **THEN** 页面显示预测的数字（大号字体），并以水平条形图展示 0-9 各数字的置信度百分比
+#### Scenario: Display prediction result
+- **WHEN** the backend returns recognition results
+- **THEN** the page displays the predicted digit (large font) and a horizontal bar chart showing confidence percentages for digits 0-9
 
-### Requirement: 响应式布局
-系统 SHALL 确保页面在桌面和移动设备上均可正常使用。
+### Requirement: Responsive Layout
+The system SHALL ensure the page works properly on both desktop and mobile devices.
 
-#### Scenario: 移动端访问
-- **WHEN** 用户在手机浏览器中打开页面
-- **THEN** 画板和控制按钮自适应屏幕宽度，可正常操作
+#### Scenario: Mobile access
+- **WHEN** the user opens the page in a mobile browser
+- **THEN** the drawing pad and control buttons adapt to the screen width and are fully operable
