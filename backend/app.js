@@ -6,7 +6,7 @@ const path = require("path");
 const fs = require("fs");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 const MODEL_PATH = path.join(__dirname, "..", "model", "mnist_cnn.onnx");
 
 // MNIST normalization constants
@@ -17,6 +17,9 @@ let session = null;
 
 app.use(cors());
 app.use(express.json({ limit: "5mb" }));
+
+// Serve frontend static files
+app.use(express.static(path.join(__dirname, "..", "frontend")));
 
 async function preprocessImage(base64Data) {
   // Strip data URL prefix if present

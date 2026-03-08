@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/predict";
+const API_URL = "/predict";
 
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
